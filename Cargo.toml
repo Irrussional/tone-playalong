@@ -1,0 +1,23 @@
+[package]
+name = "tone-playalong"
+version = "0.1.0"
+edition = "2021"
+description = "Prototype: guitar play-along with per-section song tones, click and hit scoring"
+
+[features]
+# Windows only: build against Steinberg ASIO for the lowest latency. Needs the ASIO SDK
+# and LLVM (see README). Without it, Windows uses WASAPI.
+asio = ["cpal/asio"]
+
+[dependencies]
+cpal = "0.15"
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+rtrb = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+debug = false
