@@ -1,0 +1,44 @@
+TONE PLAY-ALONG (prototype) - Windows quick start
+=================================================
+
+BEFORE YOU ASIO VERSION: if you downloaded the ASIO build, the app picks your interface's ASIO driver by
+itself (Driver: Asio). ASIO lets one program use the interface at a time, so close DAWs first.
+If the Driver list shows no Asio entry, the interface's ASIO driver isn't installed (step 1).
+
+OPEN THE APP
+1. Install your audio interface's own driver from the maker's website, then plug it in by USB.
+2. Guitar cable into the interface's INSTRUMENT input (often labelled INST or Hi-Z, on the front).
+   If there is an INST button for that input, press it. Gain knob about halfway.
+3. Turn the interface's DIRECT MONITOR off (button, switch or knob). Otherwise you hear the guitar
+   twice: once dry, once through the app.
+4. Headphones or speakers into the interface outputs (best). PC speakers also work, with a bit more delay.
+5. Windows: Settings > Privacy & security > Microphone: turn ON "Microphone access" and
+   "Let desktop apps access your microphone". (Windows treats the guitar input as a microphone.)
+
+OPEN THE APP
+6. Double-click tone-playalong.exe. If Windows says "Windows protected your PC":
+   click "More info", then "Run anyway" (the app is not code-signed yet).
+7. The Audio setup window opens:
+   - Input: pick your interface.
+   - Strum. The bar that moves under "Guitar is plugged into" is your guitar's input: click it.
+     (If the app sees the guitar on another input it offers a "Use input N" button.)
+   - Output: pick your interface (or speakers). Press "Test sound": you should hear two beeps.
+   - You should now hear your guitar with the clean tone. Press Done.
+8. Press Play. 3 clicks of count-in, then play along. The tone changes on its own at each section.
+
+IF SOMETHING IS WRONG (the app also tells you in plain words, in red or yellow)
+- No bar moves when you strum: check cable, INST button, gain; check step 5; close other music
+  programs (DAWs) that may hold the interface; press Rescan devices, then Restart audio.
+- Bar moves but you hear nothing: wrong Output, or the interface's headphone/monitor knob is down.
+  Use Test sound to check the output on its own.
+- You hear the guitar twice / phasey / no tone change: Direct monitor is still on (step 3).
+- Crackles or dropouts: pick a bigger Buffer size (256 or 512). The app also steps it up by itself
+  if the driver can't keep up.
+- Feels laggy: look at "Guitar-to-speaker delay". Green (under 15 ms) is good. Otherwise try a smaller
+  buffer (64 or 128), and in Windows Sound settings set the interface to 48000 Hz for both playback
+  and recording (device Properties > Advanced).
+- Red bar / "clipping": turn the gain knob on the interface down.
+- Start from scratch: delete %APPDATA%\ToneplayAlong\settings.json (where your choices are remembered).
+
+PLEASE SEND BACK
+A screenshot of the Audio setup window, the delay number it shows, and whether you heard crackles.

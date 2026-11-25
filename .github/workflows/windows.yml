@@ -1,0 +1,49 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      LIBCLANG_PATH: C:\Program Files\LLVM\bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tests
+        run: cargo test --release
+      - name: Build (standard Windows audio)
+        run: cargo build --release
+      - name: Keep standard build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out/ToneplayAlong-standard | Out-Null
+          Copy-Item target/release/tone-playalong.exe out/ToneplayAlong-standard/
+          Copy-Item dist-files/READ-ME-FIRST.txt out/ToneplayAlong-standard/
+      - name: Download Steinberg ASIO SDK
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://www.steinberg.net/asiosdk -OutFile asiosdk.zip
+          Expand-Archive asiosdk.zip -DestinationPath asiosdk
+          $dir = (Get-ChildItem asiosdk -Directory | Select-Object -First 1).FullName
+          Get-ChildItem $dir
+          "CPAL_ASIO_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build (ASIO)
+        run: cargo build --release --features asio
+      - name: Keep ASIO build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out/ToneplayAlong-ASIO | Out-Null
+          Copy-Item target/release/tone-playalong.exe out/ToneplayAlong-ASIO/
+          Copy-Item dist-files/READ-ME-FIRST.txt out/ToneplayAlong-ASIO/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ToneplayAlong-ASIO
+          path: out/ToneplayAlong-ASIO
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ToneplayAlong-standard
+          path: out/ToneplayAlong-standard

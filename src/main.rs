@@ -179,6 +179,11 @@ impl App {
             notice: None,
             silent_since: None,
         };
+        // ASIO build, first run: use ASIO when the interface has an ASIO driver (lowest delay).
+        if app.s.host.is_none() && audio::host_names().iter().any(|h| h == "Asio") && !audio::scan(Some("Asio")).inputs.is_empty() {
+            app.s.host = Some("Asio".into());
+            app.changed();
+        }
         app.rescan();
         app.restart();
         app
