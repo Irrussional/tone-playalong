@@ -108,3 +108,9 @@ impl SimGuitar {
         }
     }
 }
+
+/// The demo player used by `--simulate`, `--no-audio` and `--render`: decent but human
+/// (±35 ms timing, two skipped notes, two wrong notes).
+pub fn demo_player(song: &Song, sr: f32) -> Vec<(u64, u8)> {
+    perform(song, sr, 1.0, &PerfOpts { jitter_ms: 35.0, skip: vec![12, 47], wrong: vec![30, 88], seed: 11, ..Default::default() })
+}

@@ -47,6 +47,22 @@ pub struct Shared {
     pub block: AtomicU64,
     /// User latency compensation for scoring (ms).
     pub latency_comp_ms: AF32,
+    /// Input device sample rate (may differ from `sr`, the output rate).
+    pub in_sr: AF32,
+    pub in_block: AtomicU64,
+    pub in_channels: AtomicUsize,
+    /// Peak level per input channel (all channels, so the user can see where the guitar is).
+    pub ch_peaks: [AF32; 32],
+    /// Hear the guitar through the app (off when the interface's direct monitoring is used).
+    pub monitor: AtomicBool,
+    /// Output frames of test tone still to play.
+    pub test_tone: AtomicU64,
+    /// Samples waiting between input and output callbacks (smoothed), and dropouts.
+    pub queue_fill: AF32,
+    pub underruns: AtomicU64,
+    pub in_callbacks: AtomicU64,
+    /// Set from a stream's error callback (device unplugged, driver reset...).
+    pub audio_error: std::sync::Mutex<Option<String>>,
 }
 
 impl Shared {
@@ -74,6 +90,16 @@ impl Shared {
             out_lat_us: AtomicU64::new(0),
             block: AtomicU64::new(0),
             latency_comp_ms: AF32::new(0.0),
+            in_sr: AF32::new(sr),
+            in_block: AtomicU64::new(0),
+            in_channels: AtomicUsize::new(0),
+            ch_peaks: std::array::from_fn(|_| AF32::new(0.0)),
+            monitor: AtomicBool::new(true),
+            test_tone: AtomicU64::new(0),
+            queue_fill: AF32::new(0.0),
+            underruns: AtomicU64::new(0),
+            in_callbacks: AtomicU64::new(0),
+            audio_error: std::sync::Mutex::new(None),
         })
     }
 
@@ -108,6 +134,7 @@ pub struct Processor {
     click_phase: f32,
     click_freq: f32,
     click_decay: f32,
+    tone_phase: f32,
 }
 
 impl Processor {
@@ -125,6 +152,7 @@ impl Processor {
             click_phase: 0.0,
             click_freq: 1000.0,
             click_decay: (-1.0 / (0.012 * sr)).exp(),
+            tone_phase: 0.0,
         }
     }
 
@@ -176,7 +204,9 @@ impl Processor {
         self.switcher.select(tone);
         sh.active_tone.store(self.switcher.active(), Relaxed);
 
-        let (gain, mon, cvol) = (sh.input_gain.get(), sh.monitor_vol.get(), sh.click_vol.get());
+        let mon_on = sh.monitor.load(Relaxed);
+        let (gain, mon, cvol) = (sh.input_gain.get(), if mon_on { sh.monitor_vol.get() } else { 0.0 }, sh.click_vol.get());
+        let mut test_left = sh.test_tone.load(Relaxed);
         let mut peak = 0f32;
         let per_bar = (self.song.beats_per_bar / self.song.click_every).round() as i64;
         for (i, (x, y)) in input.iter().zip(output.iter_mut()).enumerate() {
@@ -197,7 +227,19 @@ impl Processor {
                 self.click_phase = (self.click_phase + self.click_freq / self.sr).fract();
                 self.click_env *= self.click_decay;
             }
+            if test_left > 0 {
+                // Test sound: A440 beeps (0.25 s on / 0.25 s off) with soft edges.
+                let pos = test_left as f32 / self.sr;
+                let ph = (pos * 2.0).fract();
+                let env = if ph >= 0.5 { ((1.0 - ph).min(ph - 0.5) * 40.0).min(1.0) } else { 0.0 };
+                out += (self.tone_phase * std::f32::consts::TAU).sin() * 0.25 * env;
+                self.tone_phase = (self.tone_phase + 440.0 / self.sr).fract();
+                test_left -= 1;
+            }
             *y = out.clamp(-1.0, 1.0);
+        }
+        if sh.test_tone.load(Relaxed) > 0 {
+            sh.test_tone.store(test_left, Relaxed);
         }
         sh.in_peak.set(peak.max(sh.in_peak.get() * 0.9));
 
@@ -213,7 +255,7 @@ impl Processor {
 /// Converts an input-sample onset to song seconds (0 = beat 0), minus the user's latency offset.
 pub fn input_sample_to_song_sec(song: &Song, sh: &Shared, sample: u64, latency_ms: f64) -> f64 {
     let rel = sample as f64 - sh.start_in.load(Relaxed) as f64;
-    rel / sh.sr as f64 - song.count_in_beats * song.sec_per_beat(sh.play_speed.get() as f64) - latency_ms / 1000.0
+    rel / sh.in_sr.get() as f64 - song.count_in_beats * song.sec_per_beat(sh.play_speed.get() as f64) - latency_ms / 1000.0
 }
 
 /// Chart notes as (song seconds, midi) at a practice speed, for the scorer.

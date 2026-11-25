@@ -10,35 +10,35 @@ per tone. Song, tab and tones all live in one file: `songs/fur_elise.json`.
 
 ## Run it
 
-1. Install Rust: https://rustup.rs (Windows: also accept the Visual Studio C++ build tools it offers).
-2. In this folder:
-   ```
-   cargo run --release -- --list-devices          # find your interface's name
-   cargo run --release -- --input "Scarlett" --output "Scarlett" --channel 1
-   ```
-   - `--channel N`: which input of the interface the guitar is in (1 = first).
-   - `--buffer 64|128|256`: audio buffer size; smaller = lower latency, more risk of crackles. Default 128.
-   - Without `--input/--output` the system default devices are used.
-3. Try it with no guitar at all: `cargo run --release -- --simulate` (a fake player plays through your
-   speakers) or `--no-audio` (silent, just the visuals and scoring).
-4. Render the whole song with the simulated player to a WAV, no devices needed:
-   `cargo run --release -- --render demo.wav`
+**Windows, ready-made:** unzip `ToneplayAlong-windows.zip` and follow `READ-ME-FIRST.txt` inside.
 
-Use headphones or the interface's outputs. In the window: Play/Stop, practice speed (40–120 %,
-set before pressing Play), click and guitar volume, input gain, a tone menu to audition any tone
-("Follow song" = automatic switching), and **latency comp.**: after a run, if "avg timing" says you
-are consistently late, set latency comp. to that number of ms.
+**From source (Windows/macOS/Linux):** install Rust from https://rustup.rs, then `cargo run --release`.
+
+Devices are chosen in the app's **Audio setup** window (opens on first run, or via the button top
+right) and remembered in `%APPDATA%\ToneplayAlong\settings.json` (macOS:
+`~/Library/Application Support/ToneplayAlong/`). It shows a live meter per input channel (so you can
+see which input the guitar is on), a test sound, the guitar-to-speaker delay, and plain-language
+fixes when something is wrong. Input and output may be different devices at different sample rates.
+
+Other flags: `--simulate` (fake guitar, real output), `--no-audio` (silent, visuals only),
+`--render out.wav` (offline, no devices), `--list-devices`, `--settings file.json`, `--reset-settings`.
 
 ### Lowest latency on Windows (ASIO)
 
-By default Windows uses WASAPI (shared mode), which typically adds ~10–30 ms. For ASIO (the
-interface's own driver): install LLVM (`winget install LLVM.LLVM`), download the Steinberg ASIO SDK,
-set `CPAL_ASIO_DIR` to its folder, then `cargo run --release --features asio -- --asio --list-devices`.
-macOS uses Core Audio, which is already low latency.
+The ready-made build uses WASAPI. For ASIO: install LLVM (`winget install LLVM.LLVM`), download the
+Steinberg ASIO SDK, set `CPAL_ASIO_DIR` to its folder, build with `cargo build --release --features asio`,
+then choose driver "Asio" in Audio setup.
+
+### Building the Windows exe from Linux
+
+`apt install mingw-w64`, `rustup target add x86_64-pc-windows-gnu`,
+`cargo build --release --target x86_64-pc-windows-gnu` (linker set in `.cargo/config.toml`).
 
 ## Tests
 
-`cargo test --release -- --nocapture` runs the whole engine offline with a synthetic plucked-string
+`cargo test --release -- --nocapture` runs the whole engine offline (`tests/pipeline.rs`) and the
+device-side logic (`tests/audio_path.rs`: two device clocks at different rates and buffer sizes,
+settings file, monitoring switch, test sound) with a synthetic plucked-string
 guitar: pitch accuracy E2–C6, scoring of perfect/late/sloppy/skipped/wrong-note playing, half-speed
 practice, tone switches landing on section starts, click-free crossfades, level matching between
 tones and CPU cost.
