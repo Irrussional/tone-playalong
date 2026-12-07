@@ -34,14 +34,28 @@ then choose driver "Asio" in Audio setup.
 `apt install mingw-w64`, `rustup target add x86_64-pc-windows-gnu`,
 `cargo build --release --target x86_64-pc-windows-gnu` (linker set in `.cargo/config.toml`).
 
+## Songs
+
+The song menu at the top left lists the songs built into the exe; picking one loads its tones.
+`--song file.json` plays a single song file instead.
+
+- `songs/fur_elise.json` (public domain), made by `tools/make_fur_elise.py`.
+- `songs/lp_papercut.json`, `lp_with_you.json`, `lp_by_myself.json`, made by
+  `tools/make_linkin_park.py`: drop C# tuning, one high-gain chorus tone plus song-specific verse /
+  breakdown tones. **Private prototype material, not for any public release**: these are
+  copyrighted compositions and need a publisher licence before a chart can ship. The charts are
+  simplified practice riffs in each song's key, tempo and tuning, not transcriptions, and are
+  single notes (power-chord roots) because detection is single-note only.
+
 ## Tests
 
 `cargo test --release -- --nocapture` runs the whole engine offline (`tests/pipeline.rs`) and the
 device-side logic (`tests/audio_path.rs`: two device clocks at different rates and buffer sizes,
 settings file, monitoring switch, test sound) with a synthetic plucked-string
-guitar: pitch accuracy E2–C6, scoring of perfect/late/sloppy/skipped/wrong-note playing, half-speed
+guitar: pitch accuracy C#2–C6, scoring of perfect/late/sloppy/skipped/wrong-note playing, half-speed
 practice, tone switches landing on section starts, click-free crossfades, level matching between
-tones and CPU cost.
+tones and CPU cost. `tests/songs.rs` runs every bundled song through the pipeline (perfect
+player scores 100%, tones switch per section, all tones within 6 dB of each other).
 
 ## How it is built
 
@@ -58,5 +72,6 @@ tones and CPU cost.
 
 - Amp sim is simple filters + waveshaper: no oversampling, no cabinet impulse responses. Good enough
   to hear the switching, not a sales-quality tone yet.
-- Note detection is single-note only (no chords), no bends/slides/hammer-ons detection yet.
+- Note detection is single-note only: a power chord currently registers as no note at all
+  (tested 2026-12-07). No no bends/slides/hammer-ons detection yet.
 - Tested only against a synthetic guitar, not a real one.

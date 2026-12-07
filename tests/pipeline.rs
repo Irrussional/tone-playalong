@@ -110,7 +110,7 @@ fn shelf_and_peak_gains_match_spec() {
 #[test]
 fn yin_pitch_accuracy_across_guitar_range() {
     let mut worst = 0f32;
-    for m in 40u8..=84 {
+    for m in 37u8..=84 {
         let mut p = Pluck::new(SR);
         p.trigger(m, SR, 0.3);
         let mut a = Analyzer::new(SR);
@@ -124,7 +124,7 @@ fn yin_pitch_accuracy_across_guitar_range() {
         worst = worst.max(cents.abs());
         assert!(cents.abs() < 20.0, "midi {m}: {hz} Hz vs {real} ({cents:.1} cents)");
     }
-    println!("worst pitch error E2..C6: {worst:.2} cents");
+    println!("worst pitch error C#2..C6: {worst:.2} cents");
 }
 
 #[test]

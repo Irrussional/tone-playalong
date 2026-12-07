@@ -14,7 +14,14 @@ use tone_playalong::scoring::{Judgement, Scorer};
 use tone_playalong::settings::{self, Settings};
 use tone_playalong::song::*;
 
-const DEFAULT_SONG: &str = include_str!("../songs/fur_elise.json");
+/// Songs built into the exe; the song picker lists them. The Linkin Park charts are private
+/// prototype material (no publisher licence): keep them out of any public release.
+const BUILTIN_SONGS: [&str; 4] = [
+    include_str!("../songs/fur_elise.json"),
+    include_str!("../songs/lp_papercut.json"),
+    include_str!("../songs/lp_with_you.json"),
+    include_str!("../songs/lp_by_myself.json"),
+];
 
 #[derive(Default)]
 struct Args {
@@ -57,11 +64,13 @@ use tone_playalong::synth::demo_player as sim_player;
 
 fn main() {
     let args = parse_args();
-    let text = match &args.song {
-        Some(p) => std::fs::read_to_string(p).unwrap_or_else(|e| fail(&format!("Cannot read song file {p}: {e}"))),
-        None => DEFAULT_SONG.to_string(),
+    let texts: Vec<String> = match &args.song {
+        Some(p) => vec![std::fs::read_to_string(p).unwrap_or_else(|e| fail(&format!("Cannot read song file {p}: {e}")))],
+        None => BUILTIN_SONGS.iter().map(|t| t.to_string()).collect(),
     };
-    let song = Arc::new(Song::from_json(&text).unwrap_or_else(|e| fail(&format!("Bad song file: {e}"))));
+    let songs: Vec<Arc<Song>> =
+        texts.iter().map(|t| Arc::new(Song::from_json(t).unwrap_or_else(|e| fail(&format!("Bad song file: {e}"))))).collect();
+    let song = songs[0].clone();
     if let Some(path) = &args.render {
         render_offline(song, path);
         return;
@@ -95,7 +104,7 @@ fn main() {
         viewport: egui::ViewportBuilder::default().with_inner_size([1150.0, 680.0]).with_title("Tone play-along prototype"),
         ..Default::default()
     };
-    let r = eframe::run_native("Tone play-along prototype", opts, Box::new(move |_cc| Ok(Box::new(App::new(song, s, path, mode)))));
+    let r = eframe::run_native("Tone play-along prototype", opts, Box::new(move |_cc| Ok(Box::new(App::new(songs, s, path, mode)))));
     if let Err(e) = r {
         fail(&format!("Could not open the window: {e}"));
     }
@@ -125,6 +134,8 @@ enum Mode {
 
 struct App {
     song: Arc<Song>,
+    songs: Vec<Arc<Song>>,
+    song_idx: usize,
     s: Settings,
     path: Option<PathBuf>,
     dirty_since: Option<Instant>,
@@ -157,11 +168,14 @@ const RED: Color32 = Color32::from_rgb(240, 90, 90);
 const AMBER: Color32 = Color32::from_rgb(240, 200, 80);
 
 impl App {
-    fn new(song: Arc<Song>, s: Settings, path: Option<PathBuf>, mode: Mode) -> Self {
+    fn new(songs: Vec<Arc<Song>>, s: Settings, path: Option<PathBuf>, mode: Mode) -> Self {
+        let song = songs[0].clone();
         let colors = song.tones.iter().map(|t| hex(&t.color)).collect();
         let setup_open = !s.setup_done && mode == Mode::Guitar;
         let mut app = App {
             song,
+            songs,
+            song_idx: 0,
             scan: HostInfo::default(),
             s,
             path,
@@ -553,7 +567,28 @@ impl eframe::App for App {
 
         egui::TopBottomPanel::top("top").show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.heading(&song.title);
+                if self.songs.len() > 1 && !playing {
+                    let mut pick = self.song_idx;
+                    egui::ComboBox::from_id_salt("song")
+                        .selected_text(RichText::new(&song.title).heading())
+                        .show_ui(ui, |ui| {
+                            for (i, s) in self.songs.iter().enumerate() {
+                                ui.selectable_value(&mut pick, i, &s.title);
+                            }
+                        });
+                    if pick != self.song_idx {
+                        // Picking a song loads its tones: the audio engine is rebuilt around it.
+                        self.song_idx = pick;
+                        self.song = self.songs[pick].clone();
+                        self.colors = self.song.tones.iter().map(|t| hex(&t.color)).collect();
+                        self.tone_choice = -1;
+                        // The old score indexes the old chart's notes: drop it.
+                        *self.h.scorer.lock().unwrap() = None;
+                        want_restart = true;
+                    }
+                } else {
+                    ui.heading(&song.title);
+                }
                 ui.label(RichText::new(&song.composer).weak());
                 if self.audio.as_ref().map(|a| a.simulated).unwrap_or(false) {
                     ui.label(RichText::new("SIMULATED GUITAR").color(Color32::YELLOW));
