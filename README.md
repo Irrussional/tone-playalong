@@ -73,5 +73,5 @@ player scores 100%, tones switch per section, all tones within 6 dB of each othe
 - Amp sim is simple filters + waveshaper: no oversampling, no cabinet impulse responses. Good enough
   to hear the switching, not a sales-quality tone yet.
 - Note detection is single-note only: a power chord currently registers as no note at all
-  (tested 2026-12-07). No no bends/slides/hammer-ons detection yet.
+  (tested 2026-12-07). No bends/slides/hammer-ons detection yet.
 - Tested only against a synthetic guitar, not a real one.
