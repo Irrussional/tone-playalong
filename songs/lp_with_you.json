@@ -1,0 +1,582 @@
+{
+ "title": "With You (practice riffs)",
+ "composer": "Linkin Park (private prototype chart, not for release)",
+ "bpm": 98,
+ "beats_per_bar": 4,
+ "click_every": 1.0,
+ "count_in_beats": 4.0,
+ "tuning": [
+  63,
+  58,
+  54,
+  49,
+  44,
+  37
+ ],
+ "tones": [
+  {
+   "id": "verse",
+   "name": "Mid-forward grit",
+   "color": "#facc15",
+   "input_gain_db": 6,
+   "drive": 0.5,
+   "bass_db": 0,
+   "mid_db": 5,
+   "treble_db": 1,
+   "gate_db": -55,
+   "delay_ms": 0,
+   "delay_mix": 0,
+   "delay_feedback": 0,
+   "level_db": -11.3
+  },
+  {
+   "id": "wall",
+   "name": "Drop-C# rectifier wall",
+   "color": "#fb7185",
+   "input_gain_db": 14,
+   "drive": 0.95,
+   "bass_db": 3,
+   "mid_db": -3,
+   "treble_db": 3,
+   "gate_db": -48,
+   "delay_ms": 0,
+   "delay_mix": 0,
+   "delay_feedback": 0,
+   "level_db": -4.5
+  }
+ ],
+ "sections": [
+  {
+   "name": "Verse (gritty, low gain)",
+   "start_beat": 1.0,
+   "tone": "verse"
+  },
+  {
+   "name": "Chorus (full gain)",
+   "start_beat": 17.0,
+   "tone": "wall"
+  },
+  {
+   "name": "Bridge (gritty)",
+   "start_beat": 33.0,
+   "tone": "verse"
+  },
+  {
+   "name": "Last chorus",
+   "start_beat": 49.0,
+   "tone": "wall"
+  }
+ ],
+ "notes": [
+  {
+   "beat": 1.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 2.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 2.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 3.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 4.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 5
+  },
+  {
+   "beat": 5.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 6.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 6.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 7.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 5
+  },
+  {
+   "beat": 8.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 9.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 10.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 10.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 11.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 12.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 5
+  },
+  {
+   "beat": 13.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 14.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 14.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 15.0,
+   "dur": 0.9,
+   "string": 5,
+   "fret": 3
+  },
+  {
+   "beat": 16.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 10
+  },
+  {
+   "beat": 17.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 17.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 18.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 18.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 19.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 19.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 20.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 20.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 21.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 21.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 22.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 22.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 23.0,
+   "dur": 1.35,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 25.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 25.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 26.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 26.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 27.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 27.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 28.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 28.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 29.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 29.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 30.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 5
+  },
+  {
+   "beat": 30.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 5
+  },
+  {
+   "beat": 31.0,
+   "dur": 1.35,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 33.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 8
+  },
+  {
+   "beat": 34.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 6
+  },
+  {
+   "beat": 35.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 3
+  },
+  {
+   "beat": 36.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 10
+  },
+  {
+   "beat": 37.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 8
+  },
+  {
+   "beat": 38.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 6
+  },
+  {
+   "beat": 39.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 3
+  },
+  {
+   "beat": 40.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 10
+  },
+  {
+   "beat": 41.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 42.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 43.0,
+   "dur": 1.35,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 45.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 46.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 47.0,
+   "dur": 1.35,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 49.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 49.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 50.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 50.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 51.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 51.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 52.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 52.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 53.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 53.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 54.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 54.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 55.0,
+   "dur": 1.35,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 57.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 57.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 58.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 58.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 59.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 59.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 8
+  },
+  {
+   "beat": 60.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 60.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 6
+  },
+  {
+   "beat": 61.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 61.5,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 1
+  },
+  {
+   "beat": 62.0,
+   "dur": 0.9,
+   "string": 6,
+   "fret": 5
+  },
+  {
+   "beat": 63.0,
+   "dur": 1.8,
+   "string": 6,
+   "fret": 3
+  }
+ ]
+}
