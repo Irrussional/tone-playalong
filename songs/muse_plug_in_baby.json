@@ -1,0 +1,627 @@
+{
+ "title": "Plug In Baby (practice riffs)",
+ "composer": "Muse (private prototype chart, not for release)",
+ "bpm": 136,
+ "beats_per_bar": 4,
+ "click_every": 1.0,
+ "count_in_beats": 4.0,
+ "tuning": [
+  64,
+  59,
+  55,
+  50,
+  45,
+  40
+ ],
+ "tones": [
+  {
+   "id": "lead",
+   "name": "Searing fuzz lead",
+   "color": "#e879f9",
+   "input_gain_db": 16,
+   "drive": 1.0,
+   "bass_db": -2,
+   "mid_db": 6,
+   "treble_db": 4,
+   "gate_db": -52,
+   "delay_ms": 110,
+   "delay_mix": 0.12,
+   "delay_feedback": 0.1,
+   "level_db": -8.9
+  },
+  {
+   "id": "verse",
+   "name": "Gritty low fuzz",
+   "color": "#22d3ee",
+   "input_gain_db": 10,
+   "drive": 0.75,
+   "bass_db": 3,
+   "mid_db": 1,
+   "treble_db": 0,
+   "gate_db": -55,
+   "delay_ms": 0,
+   "delay_mix": 0,
+   "delay_feedback": 0,
+   "level_db": -7.6
+  },
+  {
+   "id": "chorus",
+   "name": "Wide open fuzz wall",
+   "color": "#fbbf24",
+   "input_gain_db": 14,
+   "drive": 0.95,
+   "bass_db": 2,
+   "mid_db": -1,
+   "treble_db": 3,
+   "gate_db": -50,
+   "delay_ms": 0,
+   "delay_mix": 0,
+   "delay_feedback": 0,
+   "level_db": -5.4
+  }
+ ],
+ "sections": [
+  {
+   "name": "Intro lead riff (fuzz)",
+   "start_beat": 1.0,
+   "tone": "lead"
+  },
+  {
+   "name": "Verse (low fuzz riff)",
+   "start_beat": 17.0,
+   "tone": "verse"
+  },
+  {
+   "name": "Chorus (wide open fuzz)",
+   "start_beat": 33.0,
+   "tone": "chorus"
+  },
+  {
+   "name": "Lead riff again",
+   "start_beat": 49.0,
+   "tone": "lead"
+  }
+ ],
+ "notes": [
+  {
+   "beat": 1.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 12
+  },
+  {
+   "beat": 1.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 2.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 10
+  },
+  {
+   "beat": 2.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 3.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 8
+  },
+  {
+   "beat": 3.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 4.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 4.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 5.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 12
+  },
+  {
+   "beat": 5.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 6.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 10
+  },
+  {
+   "beat": 6.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 7.0,
+   "dur": 0.45,
+   "string": 1,
+   "fret": 10
+  },
+  {
+   "beat": 7.5,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 12
+  },
+  {
+   "beat": 8.0,
+   "dur": 0.9,
+   "string": 1,
+   "fret": 12
+  },
+  {
+   "beat": 9.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 8
+  },
+  {
+   "beat": 9.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 7
+  },
+  {
+   "beat": 10.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 10.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 7
+  },
+  {
+   "beat": 11.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 8
+  },
+  {
+   "beat": 11.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 9
+  },
+  {
+   "beat": 12.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 10
+  },
+  {
+   "beat": 12.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 9
+  },
+  {
+   "beat": 13.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 13.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 14.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 14.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 9
+  },
+  {
+   "beat": 15.0,
+   "dur": 1.35,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 17.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 18.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 18.5,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 19.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 20.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 2
+  },
+  {
+   "beat": 21.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 22.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 22.5,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 23.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 0
+  },
+  {
+   "beat": 24.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 5
+  },
+  {
+   "beat": 25.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 26.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 26.5,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 27.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 28.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 2
+  },
+  {
+   "beat": 29.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 30.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 30.5,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 31.0,
+   "dur": 0.9,
+   "string": 4,
+   "fret": 4
+  },
+  {
+   "beat": 32.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 5
+  },
+  {
+   "beat": 33.0,
+   "dur": 0.9,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 34.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 35.0,
+   "dur": 0.9,
+   "string": 5,
+   "fret": 0
+  },
+  {
+   "beat": 36.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 0
+  },
+  {
+   "beat": 37.0,
+   "dur": 0.9,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 38.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 39.0,
+   "dur": 1.35,
+   "string": 6,
+   "fret": 2
+  },
+  {
+   "beat": 41.0,
+   "dur": 0.9,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 42.0,
+   "dur": 0.45,
+   "string": 6,
+   "fret": 3
+  },
+  {
+   "beat": 43.0,
+   "dur": 0.9,
+   "string": 5,
+   "fret": 0
+  },
+  {
+   "beat": 44.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 0
+  },
+  {
+   "beat": 45.0,
+   "dur": 0.9,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 46.0,
+   "dur": 0.45,
+   "string": 5,
+   "fret": 5
+  },
+  {
+   "beat": 47.0,
+   "dur": 1.35,
+   "string": 5,
+   "fret": 2
+  },
+  {
+   "beat": 49.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 12
+  },
+  {
+   "beat": 49.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 50.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 10
+  },
+  {
+   "beat": 50.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 51.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 8
+  },
+  {
+   "beat": 51.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 52.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 52.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 53.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 12
+  },
+  {
+   "beat": 53.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 54.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 10
+  },
+  {
+   "beat": 54.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 55.0,
+   "dur": 0.45,
+   "string": 1,
+   "fret": 10
+  },
+  {
+   "beat": 55.5,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 12
+  },
+  {
+   "beat": 56.0,
+   "dur": 0.9,
+   "string": 1,
+   "fret": 12
+  },
+  {
+   "beat": 57.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 8
+  },
+  {
+   "beat": 57.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 7
+  },
+  {
+   "beat": 58.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 58.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 7
+  },
+  {
+   "beat": 59.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 8
+  },
+  {
+   "beat": 59.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 9
+  },
+  {
+   "beat": 60.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 10
+  },
+  {
+   "beat": 60.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 9
+  },
+  {
+   "beat": 61.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 61.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 11
+  },
+  {
+   "beat": 62.0,
+   "dur": 0.45,
+   "string": 2,
+   "fret": 7
+  },
+  {
+   "beat": 62.5,
+   "dur": 0.45,
+   "string": 3,
+   "fret": 9
+  },
+  {
+   "beat": 63.0,
+   "dur": 1.8,
+   "string": 3,
+   "fret": 4
+  }
+ ]
+}

@@ -41,7 +41,7 @@ struct Pending {
 impl Analyzer {
     pub fn new(sr: f32) -> Self {
         let n = (sr * 0.0427) as usize; // 2048 @ 48 kHz
-        let max_tau = (sr / 70.0) as usize; // lowest note ~70 Hz (below drop-D low string)
+        let max_tau = (sr / 58.0) as usize; // lowest note ~58 Hz: covers drop C# (69 Hz) and drop B (62 Hz)
         Analyzer {
             sr,
             hist: Vec::with_capacity(n * 2),
