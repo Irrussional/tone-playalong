@@ -841,7 +841,7 @@ impl App {
         let sc = self.h.scorer.lock().unwrap();
         for (i, n) in song.notes.iter().enumerate() {
             let (x0, x1) = (x_of(n.beat), x_of(n.beat + n.dur) - 3.0);
-            if x1 < r.left() - 15.0 || x0 > r.right() + 15.0 {
+            if x1 < r.left() || x0 > r.right() {
                 continue;
             }
             let j = sc.as_ref().map(|s| s.notes[i].judgement).unwrap_or(Judgement::Pending);
@@ -853,14 +853,10 @@ impl App {
                 Judgement::Miss => Color32::from_rgb(120, 40, 40),
             };
             let y = y_of(n.string);
-            // Small round mark centred on the note's start (it is on time when its centre crosses
-            // the hit line); a thin tail shows how long the note rings.
-            let rad = (lane * 0.24).clamp(7.0, 13.0);
-            if x1 > x0 + rad {
-                p.line_segment([egui::pos2(x0, y), egui::pos2(x1, y)], Stroke::new(rad * 0.45, c.gamma_multiply(0.6)));
-            }
-            p.circle_filled(egui::pos2(x0, y), rad, c);
-            p.text(egui::pos2(x0, y), Align2::CENTER_CENTER, n.fret.to_string(), FontId::proportional(rad * 1.25), Color32::BLACK);
+            let h = lane * 0.72;
+            let rect = egui::Rect::from_min_max(egui::pos2(x0, y - h / 2.0), egui::pos2(x1.max(x0 + h), y + h / 2.0));
+            p.rect_filled(rect, 5.0, c);
+            p.text(egui::pos2(x0 + h / 2.0, y), Align2::CENTER_CENTER, n.fret.to_string(), FontId::proportional(h * 0.7), Color32::BLACK);
         }
         p.line_segment([egui::pos2(hit_x, r.top()), egui::pos2(hit_x, r.bottom())], Stroke::new(3.0_f32, Color32::WHITE));
         if beat < 0.0 && playing {
