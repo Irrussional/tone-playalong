@@ -817,10 +817,14 @@ impl App {
                 Judgement::Miss => Color32::from_rgb(120, 40, 40),
             };
             let y = y_of(n.string);
-            let h = lane * 0.72;
-            let rect = egui::Rect::from_min_max(egui::pos2(x0, y - h / 2.0), egui::pos2(x1.max(x0 + h), y + h / 2.0));
-            p.rect_filled(rect, 5.0, c);
-            p.text(egui::pos2(x0 + h / 2.0, y), Align2::CENTER_CENTER, n.fret.to_string(), FontId::proportional(h * 0.7), Color32::BLACK);
+            // Round mark centred on the note's start; a thin tail shows how long it rings.
+            let rad = lane * 0.24;
+            let centre = egui::pos2(x0, y);
+            if x1 > x0 + rad {
+                p.line_segment([centre, egui::pos2(x1, y)], Stroke::new(rad * 0.5, c.gamma_multiply(0.6)));
+            }
+            p.circle_filled(centre, rad, c);
+            p.text(centre, Align2::CENTER_CENTER, n.fret.to_string(), FontId::proportional(rad * 1.2), Color32::BLACK);
         }
         p.line_segment([egui::pos2(hit_x, r.top()), egui::pos2(hit_x, r.bottom())], Stroke::new(3.0_f32, Color32::WHITE));
         if beat < 0.0 && playing {
