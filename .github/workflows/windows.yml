@@ -26,7 +26,8 @@ jobs:
       - name: Download Steinberg ASIO SDK
         shell: pwsh
         run: |
-          # Pinned: the latest SDK (Dec 2026) moved host/pc/asiolist.h, which asio-sys 0.2 needs.
+          # Pinned: Steinberg's unversioned link served a new SDK layout on 2026-12-09
+          # without host/pc/asiolist.h, which asio-sys 0.2 needs.
           Invoke-WebRequest -Uri https://download.steinberg.net/sdk_downloads/asiosdk_2.3.3_2019-06-14.zip -OutFile asiosdk.zip
           Expand-Archive asiosdk.zip -DestinationPath asiosdk
           $dir = (Get-ChildItem asiosdk -Directory | Select-Object -First 1).FullName
