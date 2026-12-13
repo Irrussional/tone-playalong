@@ -145,9 +145,14 @@ def by_myself():
     return song("By Myself (practice riffs)", 103, tones, c)
 
 
-here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "songs")
-for fname, s in (("lp_papercut.json", papercut()), ("lp_with_you.json", with_you()), ("lp_by_myself.json", by_myself())):
+def write(fname, s):
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "songs")
     with open(os.path.join(here, fname), "w") as f:
         json.dump(s, f, indent=1, ensure_ascii=False)
     end = max(n["beat"] + n["dur"] for n in s["notes"])
     print(f"{fname}: {len(s['notes'])} notes, {end / s['bpm'] * 60:.0f} s, sections {[x['tone'] for x in s['sections']]}")
+
+
+if __name__ == "__main__":
+    for fname, s in (("lp_papercut.json", papercut()), ("lp_with_you.json", with_you()), ("lp_by_myself.json", by_myself())):
+        write(fname, s)

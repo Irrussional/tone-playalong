@@ -46,6 +46,8 @@ The song menu at the top left lists the songs built into the exe; picking one lo
   copyrighted compositions and need a publisher licence before a chart can ship. The charts are
   simplified practice riffs in each song's key, tempo and tuning, not transcriptions, and are
   single notes (power-chord roots) because detection is single-note only.
+- `songs/muse_plug_in_baby.json`, made by `tools/make_plug_in_baby.py`: standard tuning, B minor,
+  136 bpm, fuzz lead / low fuzz verse / fuzz-wall chorus tones. Same private-prototype rules as above.
 
 ## Tests
 

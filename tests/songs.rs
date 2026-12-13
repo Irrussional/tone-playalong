@@ -10,11 +10,12 @@ use tone_playalong::synth::*;
 use tone_playalong::tone::*;
 
 const SR: f32 = 48000.0;
-const SONGS: [(&str, &str); 4] = [
+const SONGS: [(&str, &str); 5] = [
     ("fur_elise", include_str!("../songs/fur_elise.json")),
     ("lp_papercut", include_str!("../songs/lp_papercut.json")),
     ("lp_with_you", include_str!("../songs/lp_with_you.json")),
     ("lp_by_myself", include_str!("../songs/lp_by_myself.json")),
+    ("muse_plug_in_baby", include_str!("../songs/muse_plug_in_baby.json")),
 ];
 
 fn load(text: &str) -> Arc<Song> {
